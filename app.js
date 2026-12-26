@@ -190,8 +190,19 @@
   function checkNewDay() {
     const today = dayKey();
     if (state.lastDate !== today) {
+      // Check if previous day (the last day used) was completed
+      const prevDay = state.lastDate;
+      const prevProgress = dayProgress(prevDay);
+      const prevCompleted = prevProgress.ratio >= 1;
+
       state.counts = dict();
       state.lastDate = today;
+
+      // If previous day wasn't completed, start from first dhikr
+      if (!prevCompleted && state.adhkar.length > 0) {
+        state.currentId = state.adhkar[0].id;
+      }
+
       save();
       if (view === 'counter') renderCounter();
     }
